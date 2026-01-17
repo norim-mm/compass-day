@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compass Day (MVP)</title>
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">Compass Day</div>
+      <div class="brand-sub">方向を決める1日</div>
+    </div>
+    <button id="btnExport" class="btn btn-ghost" title="JSONとして書き出し">Export</button>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Navigation">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="morning">朝</button>
+      <button class="tab" data-view="stop">停止</button>
+      <button class="tab" data-view="night">夜</button>
+      <button class="tab" data-view="history">履歴</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="row space-between">
+          <div>
+            <div class="h1" id="todayLabel"></div>
+            <div class="muted">答えを出す日ではなく、自動運転を止める日。</div>
+          </div>
+          <button id="btnNewDay" class="btn">今日を開始</button>
+        </div>
+
+        <hr/>
+
+        <div class="grid3">
+          <div class="stat">
+            <div class="stat-label">朝</div>
+            <div class="stat-value" id="statMorning">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">停止回数</div>
+            <div class="stat-value" id="statStops">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">夜</div>
+            <div class="stat-value" id="statNight">—</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" data-goto="morning">朝を進める</button>
+          <button class="btn" data-goto="stop">今、停止する</button>
+          <button class="btn" data-goto="night">夜を締める</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h2">前日のコンパス</div>
+        <div class="muted">迷ったらここに戻る。</div>
+        <div class="compass">
+          <div class="compass-item">
+            <div class="label">拒否する人生</div>
+            <div class="text" id="prevReject">—</div>
+          </div>
+          <div class="compass-item">
+            <div class="label">向かう方向</div>
+            <div class="text" id="prevDirection">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h2">昼のリマインダー（端末リマインダー推奨）</div>
+        <div class="muted">通知がなくてもOK。ここに戻って「停止」すれば成立します。</div>
+        <div class="row gap">
+          <select id="reminderPreset" class="input">
+            <option value="3">1日3回（軽め）</option>
+            <option value="5" selected>1日5回（標準）</option>
+            <option value="8">1日8回（強め）</option>
+          </select>
+          <button id="btnCopyReminders" class="btn btn-ghost">文言をコピー</button>
+        </div>
+        <textarea id="reminderText" class="textarea" rows="5" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- MORNING -->
+    <section id="view-morning" class="view">
+      <div class="card">
+        <div class="h1">朝（20〜30分）</div>
+        <div class="muted">理想探しではなく、「続くとマズい日常」を先に言語化します。</div>
+      </div>
+
+      <div class="card">
+        <div class="h2">Step1：嫌な未来</div>
+        <div class="muted">感情が少し重くなるくらい、具体的に。</div>
+        <textarea id="m_badFuture" class="textarea" rows="6" placeholder="例：我慢と先延ばしで時間を溶かし続ける／毎年同じ愚痴を言う／5年後も同じ平日が続く…"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="h2">Step2：なぜ変われていないか</div>
+        <div class="muted">綺麗な答えは不要。ダサい本音でOK。</div>
+        <label class="label">本当は何から逃げている？</label>
+        <select id="m_avoidCat" class="input">
+          <option value="">選択してください</option>
+          <option value="失敗">失敗</option>
+          <option value="評価">評価</option>
+          <option value="恥">恥</option>
+          <option value="安心">安心</option>
+          <option value="役割">役割</option>
+          <option value="その他">その他</option>
+        </select>
+        <label class="label">補足（任意）</label>
+        <textarea id="m_avoidNote" class="textarea" rows="3" placeholder="例：失敗したときに『やっぱり無理』と見られるのが怖い"></textarea>
+
+        <label class="label">手放す必要がある思い込み（任意）</label>
+        <input id="m_belief" class="input" type="text" placeholder="例：私は結局、続かない人間だ" />
+      </div>
+
+      <div class="card">
+        <div class="h2">Step3：最低限の向かう先</div>
+        <div class="muted">完璧な理想はいりません。「普通の平日」で設計します。</div>
+
+        <label class="label">3年後の「普通の平日」はどんな感じ？</label>
+        <textarea id="m_3y" class="textarea" rows="3" placeholder="例：朝に余白があり、午前に集中して1つ進め、夜は罪悪感なく休めている"></textarea>
+
+        <label class="label">私は「◯◯する人間」だ（1文）</label>
+        <input id="m_identity" class="input" type="text" placeholder="例：私は、エネルギーが上がる方向へ動く人間だ" />
+
+        <label class="label">その人なら今週、何を1つやる？</label>
+        <input id="m_weekOne" class="input" type="text" placeholder="例：ポートフォリオの1ページだけ作る／朝15分の散歩を3回だけ" />
+
+        <div class="actions">
+          <button id="btnSaveMorning" class="btn">朝を完了</button>
+          <button class="btn btn-ghost" data-goto="home">Homeへ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOP -->
+    <section id="view-stop" class="view">
+      <div class="card">
+        <div class="row space-between">
+          <div>
+            <div class="h1">停止（昼 / いつでも）</div>
+            <div class="muted">言葉にならなくていい。モヤっとしたままでいい。見るだけで十分。</div>
+          </div>
+          <button id="btnNewQuestion" class="btn btn-ghost">質問を変える</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="question" id="stopQuestion">—</div>
+
+        <div class="toggle-row">
+          <button class="toggle" data-toggle="mode" data-value="avoid">避けてる</button>
+          <button class="toggle" data-toggle="mode" data-value="forward">向かってる</button>
+        </div>
+
+        <div class="toggle-row">
+          <button class="toggle" data-toggle="vital" data-value="alive">生きてた</button>
+          <button class="toggle" data-toggle="vital" data-value="dead">死んでた</button>
+        </div>
+
+        <label class="label">一言メモ（任意）</label>
+        <textarea id="stopMemo" class="textarea" rows="3" placeholder="10〜80字くらいでOK"></textarea>
+
+        <div class="actions">
+          <button id="btnSaveStop" class="btn">停止した</button>
+          <button class="btn btn-ghost" data-goto="home">Homeへ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h2">今日の停止ログ</div>
+        <div id="stopLogList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- NIGHT -->
+    <section id="view-night" class="view">
+      <div class="card">
+        <div class="h1">夜（15分）</div>
+        <div class="muted">1日を短い言葉に圧縮します。2文はコンパス。</div>
+      </div>
+
+      <div class="card">
+        <div class="h2">Step5：整理（任意）</div>
+        <label class="label">詰まっていた一番の理由は？</label>
+        <input id="n_blockReason" class="input" type="text" placeholder="例：避けることで安心を買っていた" />
+        <label class="label">本当の敵は？</label>
+        <input id="n_trueEnemy" class="input" type="text" placeholder="例：完璧主義／先延ばしの癖／評価への恐れ" />
+      </div>
+
+      <div class="card">
+        <div class="h2">コンパス2文（必須）</div>
+        <label class="label">① 絶対に拒否する人生（1文）</label>
+        <input id="n_reject" class="input" type="text" placeholder="例：我慢と先延ばしで時間を溶かす人生は、もうやらない" />
+        <label class="label">② 向かっていく方向（1文）</label>
+        <input id="n_direction" class="input" type="text" placeholder="例：自分のエネルギーが上がる方向へ動く" />
+      </div>
+
+      <div class="card">
+        <div class="h2">明日の行動（2〜3個）</div>
+        <div class="muted">欲張らない。明日やる分だけで十分。</div>
+
+        <div class="task">
+          <input id="t1" class="input" type="text" placeholder="タスク1（必須）" />
+          <input id="t1_time" class="input small" type="time" />
+        </div>
+        <div class="task">
+          <input id="t2" class="input" type="text" placeholder="タスク2（任意）" />
+          <input id="t2_time" class="input small" type="time" />
+        </div>
+        <div class="task">
+          <input id="t3" class="input" type="text" placeholder="タスク3（任意）" />
+          <input id="t3_time" class="input small" type="time" />
+        </div>
+
+        <div class="actions">
+          <button id="btnSaveNight" class="btn">今日を閉じる</button>
+          <button class="btn btn-ghost" data-goto="home">Homeへ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="h1">履歴</div>
+        <div class="muted">一覧では2文だけ。タップで詳細。</div>
+      </div>
+      <div class="card">
+        <div id="historyList" class="list"></div>
+      </div>
+
+      <div class="card" id="historyDetailCard" style="display:none">
+        <div class="row space-between">
+          <div class="h2" id="histDate"></div>
+          <button id="btnCloseDetail" class="btn btn-ghost">閉じる</button>
+        </div>
+        <div class="compass">
+          <div class="compass-item">
+            <div class="label">拒否する人生</div>
+            <div class="text" id="histReject"></div>
+          </div>
+          <div class="compass-item">
+            <div class="label">向かう方向</div>
+            <div class="text" id="histDirection"></div>
+          </div>
+        </div>
+
+        <hr/>
+
+        <div class="h3">朝</div>
+        <div class="kv"><div class="k">嫌な未来</div><div class="v" id="histBadFuture"></div></div>
+        <div class="kv"><div class="k">逃げ</div><div class="v" id="histAvoid"></div></div>
+        <div class="kv"><div class="k">思い込み</div><div class="v" id="histBelief"></div></div>
+        <div class="kv"><div class="k">3年後の平日</div><div class="v" id="hist3y"></div></div>
+        <div class="kv"><div class="k">私は◯◯する人間</div><div class="v" id="histIdentity"></div></div>
+        <div class="kv"><div class="k">今週1つ</div><div class="v" id="histWeekOne"></div></div>
+
+        <hr/>
+
+        <div class="h3">停止ログ</div>
+        <div id="histStops" class="list"></div>
+
+        <hr/>
+
+        <div class="h3">夜</div>
+        <div class="kv"><div class="k">詰まり</div><div class="v" id="histBlock"></div></div>
+        <div class="kv"><div class="k">敵</div><div class="v" id="histEnemy"></div></div>
+
+        <hr/>
+
+        <div class="h3">明日の行動</div>
+        <div id="histTasks" class="list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="muted">MVP / ローカル保存（この端末だけ）</div>
+    <button id="btnDangerReset" class="btn btn-danger btn-ghost" title="全データ削除">Reset</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

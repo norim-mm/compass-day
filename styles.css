@@ -1,0 +1,143 @@
+
+:root{
+  --bg:#0b0b0c;
+  --card:#131316;
+  --text:#f2f2f2;
+  --muted:#b3b3b3;
+  --line:#2a2a2f;
+  --accent:#f2f2f2;
+  --danger:#ff5b5b;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+  --radius: 14px;
+  --pad: 14px;
+  --max: 860px;
+  font-synthesis-weight: none;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(1000px 600px at 20% 0%, #141419 0%, var(--bg) 55%);
+  color: var(--text);
+}
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(11,11,12,.8);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand-title{font-weight:700; letter-spacing:.2px}
+.brand-sub{font-size:12px; color:var(--muted)}
+.container{max-width:var(--max); margin:0 auto; padding: 14px}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin: 4px 0 14px;
+}
+.tab{
+  border:1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor:pointer;
+}
+.tab.active{color:var(--text); border-color:#444}
+.view{display:none}
+.view.active{display:block}
+.card{
+  background: rgba(19,19,22,.85);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.h1{font-size:20px; font-weight:700; margin:0 0 6px}
+.h2{font-size:16px; font-weight:700; margin:0 0 6px}
+.h3{font-size:14px; font-weight:700; margin:0 0 8px}
+.muted{color:var(--muted); font-size:13px; line-height:1.4}
+hr{border:0; border-top:1px solid var(--line); margin: 12px 0}
+.row{display:flex; align-items:center}
+.space-between{justify-content:space-between}
+.gap{gap:10px}
+.grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:10px}
+.stat{border:1px solid var(--line); border-radius:12px; padding:10px}
+.stat-label{color:var(--muted); font-size:12px}
+.stat-value{font-size:18px; font-weight:700; margin-top:4px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+.btn{
+  border:1px solid #3a3a44;
+  background: #1b1b22;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor:pointer;
+}
+.btn:hover{border-color:#5b5b6a}
+.btn-ghost{background: transparent}
+.btn-danger{border-color: rgba(255,91,91,.5); color: #ffd6d6}
+.btn-danger:hover{border-color: rgba(255,91,91,.9)}
+.label{display:block; margin:10px 0 6px; color:var(--muted); font-size:12px}
+.input, .textarea{
+  width:100%;
+  background:#0f0f13;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:12px;
+  padding:10px 12px;
+  outline:none;
+}
+.textarea{resize:vertical; min-height: 44px}
+.input.small{width: 150px}
+.task{display:flex; gap:10px; align-items:center; margin-bottom:10px}
+.question{font-size:18px; font-weight:700; line-height:1.35; padding:8px 0 12px}
+.toggle-row{display:flex; gap:10px; margin-bottom:10px}
+.toggle{
+  flex:1;
+  border:1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor:pointer;
+}
+.toggle.active{color: var(--text); border-color:#5b5b6a; background:#14141a}
+.list{display:flex; flex-direction:column; gap:10px}
+.item{
+  border:1px solid var(--line);
+  border-radius: 12px;
+  padding:10px;
+  cursor:pointer;
+  background:#0f0f13;
+}
+.item:hover{border-color:#5b5b6a}
+.item-title{font-weight:700}
+.item-sub{color:var(--muted); font-size:12px; margin-top:4px; white-space:pre-wrap}
+.compass{display:grid; grid-template-columns: 1fr; gap:10px; margin-top:10px}
+.compass-item{border:1px solid var(--line); border-radius:12px; padding:10px; background:#0f0f13}
+.compass-item .label{margin:0 0 6px}
+.compass-item .text{white-space:pre-wrap; line-height:1.45}
+.kv{display:grid; grid-template-columns: 140px 1fr; gap:10px; padding:6px 0; border-bottom: 1px dashed rgba(255,255,255,.06)}
+.kv:last-child{border-bottom:0}
+.k{color:var(--muted); font-size:12px}
+.v{white-space:pre-wrap; line-height:1.45}
+.footer{
+  border-top: 1px solid var(--line);
+  padding: 12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 10px;
+}
+@media (min-width: 720px){
+  .compass{grid-template-columns: 1fr 1fr}
+}
